@@ -70,15 +70,15 @@ export function Lookbook() {
 
   if (static_) {
     return (
-      <section id="lookbook" aria-labelledby="lb-title" className="bg-ink-2 py-24">
+      <section id="lookbook" aria-labelledby="lb-title" className="on-dark bg-night py-24 text-bone">
         <div className="wrap">
-          <h2 id="lb-title" className="text-5xl font-light">On the <em className="text-gold">rack.</em></h2>
+          <h2 id="lb-title" className="h-display">On the <span className="text-red-lit">rack.</span></h2>
           <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {looks.map((l) => (
               <li key={l.n}>
-                <img src={l.src} alt={`${l.title}. ${l.note}`} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+                <img src={l.src} srcSet={l.srcSet} sizes="(min-width:1024px) 30vw, 92vw" alt={`${l.title}. ${l.note}`} loading="lazy" className="aspect-[4/5] w-full object-cover" />
                 <h3 className="mt-3 text-2xl">{l.title}</h3>
-                <p className="text-chalk">{l.person}</p>
+                <p className="label text-mist">{l.person}</p>
               </li>
             ))}
           </ul>
@@ -88,27 +88,27 @@ export function Lookbook() {
   }
 
   return (
-    <section id="lookbook" ref={section} aria-labelledby="lb-title" className="relative h-[100svh] overflow-hidden bg-ink-2">
+    <section id="lookbook" ref={section} aria-labelledby="lb-title" className="on-dark relative h-[100svh] overflow-hidden bg-night text-bone">
       {/* spotlights + catwalk floor */}
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(40% 55% at 50% 0%, rgba(242,235,221,.16), transparent 70%), radial-gradient(60% 40% at 50% 100%, rgba(58,13,20,.5), transparent 70%)' }} />
-      <div aria-hidden data-floor className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] opacity-30" style={{ transform: 'perspective(500px) rotateX(58deg)', transformOrigin: 'bottom', backgroundImage: 'repeating-linear-gradient(0deg, rgba(211,173,106,.9) 0 1px, transparent 1px 80px), repeating-linear-gradient(90deg, rgba(211,173,106,.55) 0 1px, transparent 1px 120px)', WebkitMaskImage: 'linear-gradient(to top, #000 30%, transparent)', maskImage: 'linear-gradient(to top, #000 30%, transparent)' }} />
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(45% 60% at 50% 0%, rgba(169,180,204,.26), transparent 72%), radial-gradient(60% 40% at 50% 100%, rgba(193,48,26,.22), transparent 70%)' }} />
+      <div aria-hidden data-floor className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] opacity-40" style={{ transform: 'perspective(500px) rotateX(58deg)', transformOrigin: 'bottom', backgroundImage: 'repeating-linear-gradient(0deg, rgba(169,180,204,.8) 0 1px, transparent 1px 80px), repeating-linear-gradient(90deg, rgba(169,180,204,.5) 0 1px, transparent 1px 80px)', WebkitMaskImage: 'linear-gradient(to top, #000 30%, transparent)', maskImage: 'linear-gradient(to top, #000 30%, transparent)' }} />
 
       <div className="wrap relative grid h-full grid-cols-1 items-center gap-4 pb-24 pt-20 lg:pb-6 lg:grid-cols-[0.9fr_1.2fr_0.8fr] lg:gap-8">
         {/* left: counter + title */}
         <div className="order-2 lg:order-1 lg:self-center">
-          <p className="mono text-gold">02 · Lookbook</p>
+          <p className="label text-red-lit">02 / Lookbook</p>
           <h2 id="lb-title" className="sr-only">Lookbook: on the rack</h2>
           <div className="mt-3 flex items-end gap-3 lg:mt-8" aria-live="polite">
-            <span className="font-display text-[clamp(3.2rem,9vw,8rem)] font-light leading-none text-gold">{cur.n}</span>
-            <span className="mono pb-2 text-chalk lg:pb-5">/ {String(N).padStart(2, '0')}</span>
+            <span className="font-display text-[clamp(3.2rem,9vw,8rem)] font-medium leading-none text-tape">{cur.n}</span>
+            <span className="label pb-2 text-mist lg:pb-5">/ {String(N).padStart(2, '0')}</span>
           </div>
           <h3 className="mt-2 text-2xl md:text-4xl">{cur.title}</h3>
-          <p className="mono mt-2 text-chalk">{cur.person}</p>
-          <p className="mt-3 hidden max-w-[34ch] text-cream/75 lg:block">{cur.note}</p>
+          <p className="label mt-2 text-mist">{cur.person}</p>
+          <p className="mt-3 hidden max-w-[34ch] text-mist lg:block">{cur.note}</p>
           <div className="mt-5 flex items-center gap-3">
-            <button type="button" aria-label="Previous look" onClick={() => goTo(active - 1)} disabled={active === 0} className="inline-flex size-12 items-center justify-center rounded-full border border-dashed border-cream/50 transition-colors hover:bg-cream hover:text-ink disabled:opacity-30"><ArrowLeft className="size-5" /></button>
-            <button type="button" aria-label="Next look" onClick={() => goTo(active + 1)} disabled={active === N - 1} className="inline-flex size-12 items-center justify-center rounded-full border border-dashed border-cream/50 transition-colors hover:bg-cream hover:text-ink disabled:opacity-30"><ArrowRight className="size-5" /></button>
-            <span className="mono ml-2 hidden text-chalk lg:inline">Scroll to walk the runway</span>
+            <button type="button" aria-label="Previous look" onClick={() => goTo(active - 1)} disabled={active === 0} className="inline-flex size-12 items-center justify-center rounded-full border border-bone/50 transition-colors hover:bg-bone hover:text-night disabled:opacity-30"><ArrowLeft className="size-5" /></button>
+            <button type="button" aria-label="Next look" onClick={() => goTo(active + 1)} disabled={active === N - 1} className="inline-flex size-12 items-center justify-center rounded-full border border-bone/50 transition-colors hover:bg-bone hover:text-night disabled:opacity-30"><ArrowRight className="size-5" /></button>
+            <span className="label ml-2 hidden text-mist lg:inline">Scroll to walk the runway</span>
           </div>
         </div>
 
@@ -117,10 +117,10 @@ export function Lookbook() {
           <div ref={stage} className="relative h-[min(40svh,380px)] aspect-[4/5] sm:h-[min(48svh,520px)] lg:h-[min(72svh,720px)]" style={{ transformStyle: 'preserve-3d' }}>
             {looks.map((l, i) => (
               <figure key={l.n} data-look className="absolute inset-0 m-0 will-change-transform" aria-hidden={i !== active}>
-                <div className="reg h-full overflow-hidden rounded-sm border border-dashed border-gold/50 bg-ink p-1.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,.9)]">
-                  <img src={l.src} alt={`${l.title}. ${l.note}`} width={800} height={1000} loading={i < 2 ? 'eager' : 'lazy'} className="h-full w-full object-cover" draggable={false} />
+                <div className="h-full overflow-hidden bg-bone p-1.5 shadow-[0_40px_80px_-30px_rgba(0,0,0,.95)] md:p-2">
+                  <img src={l.src} srcSet={l.srcSet} sizes="(min-width:1024px) 58vh, 40vh" alt={`${l.title}. ${l.note}`} width={800} height={1000} loading={i < 2 ? 'eager' : 'lazy'} className="h-full w-full object-cover" draggable={false} />
                 </div>
-                <figcaption className="mono absolute -bottom-7 left-0 hidden text-cream/70 lg:block">Look {l.n}</figcaption>
+                <figcaption className="label absolute -bottom-7 left-0 hidden text-mist lg:block">Look {l.n}</figcaption>
               </figure>
             ))}
           </div>
@@ -128,21 +128,21 @@ export function Lookbook() {
 
         {/* right: pieces rail, no prices */}
         <aside aria-label={`Pieces in look ${cur.n}`} className="order-3 hidden lg:block">
-          <p className="mono text-chalk">In this look</p>
-          <ul className="mt-4 border-t border-dashed border-cream/30">
+          <p className="label text-mist">In this look</p>
+          <ul className="mt-4 border-t border-bone/25">
             {cur.pieces.map((p, i) => (
-              <li key={p} className="flex items-baseline gap-4 border-b border-dashed border-cream/30 py-3.5">
-                <span className="mono text-gold">{String(i + 1).padStart(2, '0')}</span>
+              <li key={p} className="flex items-baseline gap-4 border-b border-bone/25 py-3.5">
+                <span className="label text-red-lit">{String(i + 1).padStart(2, '0')}</span>
                 <span className="font-display text-xl">{p}</span>
               </li>
             ))}
           </ul>
-          <a href={cur.href} className="btn-gold mt-7 w-full">Ask about this look<ArrowUpRight className="size-4" /></a>
+          <a href={cur.href} target="_blank" rel="noopener noreferrer" className="btn btn-bone mt-7 w-full">Ask about this look<ArrowUpRight className="size-4" /></a>
         </aside>
       </div>
 
       {/* mobile CTA */}
-      <a href={cur.href} className="btn-gold absolute inset-x-6 bottom-5 z-[200] !min-h-11 text-sm lg:hidden">Ask about look {cur.n}<ArrowUpRight className="size-4" /></a>
+      <a href={cur.href} target="_blank" rel="noopener noreferrer" className="btn btn-bone absolute inset-x-6 bottom-5 z-[200] !min-h-11 text-sm lg:hidden">Ask about look {cur.n}<ArrowUpRight className="size-4" /></a>
     </section>
   )
 }

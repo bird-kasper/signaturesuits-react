@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { startLenis, reducedMotion, ScrollTrigger } from '@/lib/motion'
 import { Intro } from '@/components/Intro'
 import { Nav } from '@/components/Nav'
+import { QuickBar } from '@/components/QuickBar'
 import { Hero } from '@/components/Hero'
 import { Marquee } from '@/components/Marquee'
 import { Rack } from '@/components/Rack'
@@ -27,7 +28,7 @@ export default function App() {
 
   return (
     <>
-      <a href="#rack" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
+      <a href="#rack" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-red focus:px-4 focus:py-2 focus:text-bone">Skip to content</a>
       {playing && <Intro onDone={done} />}
       <Nav />
       <main>
@@ -41,6 +42,7 @@ export default function App() {
         <Visit />
       </main>
       <StackedCircularFooter />
+      <QuickBar />
     </>
   )
 }

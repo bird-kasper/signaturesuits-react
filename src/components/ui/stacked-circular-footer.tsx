@@ -12,7 +12,7 @@ const socials = [
   { name: 'Facebook', href: site.socials.facebook, Icon: FacebookIcon },
   { name: 'TikTok', href: site.socials.tiktok, Icon: TiktokIcon },
   { name: 'Pinterest', href: site.socials.pinterest, Icon: PinterestIcon },
-  { name: 'WhatsApp', href: waLink('I have a question.'), Icon: WhatsappIcon },
+  { name: 'WhatsApp', href: waLink("I'd like to enquire about a suit."), Icon: WhatsappIcon },
 ]
 
 /** Stacked circular footer: badge, links, social circles, one-field booking form, legal line. */
@@ -26,21 +26,21 @@ function StackedCircularFooter() {
   }
 
   return (
-    <footer className="bg-background py-16 md:py-20">
+    <footer className="theme-night on-dark bg-background py-16 pb-28 text-foreground md:py-20 md:pb-20">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center">
-          <div className="mb-8 rounded-full border border-dashed border-primary/50 bg-primary/10 p-6 md:p-8">
-            <img src="/img/logo.webp" alt="Signature Suits" width={96} height={92} className="h-20 w-auto md:h-24" loading="lazy" />
+          <div className="mb-8 rounded-full border border-bone/25 p-2.5">
+            <img src="/img/logo.webp" alt="Signature Suits" width={96} height={92} className="h-24 w-auto md:h-28" loading="lazy" />
           </div>
-          <p className="mb-8 text-center font-display text-2xl italic md:text-3xl">Your style, perfected.</p>
+          <p className="mb-8 text-center font-display text-3xl font-medium italic md:text-4xl">Your style, perfected.</p>
           <nav aria-label="Footer" className="mb-8 flex flex-wrap justify-center gap-x-7 gap-y-3">
             {nav.map((l) => (
-              <a key={l.id} href={`#${l.id}`} onClick={(e) => { e.preventDefault(); scrollToId(l.id) }} className="text-sm hover:text-primary">{l.label}</a>
+              <a key={l.id} href={`#${l.id}`} onClick={(e) => { e.preventDefault(); scrollToId(l.id) }} className="text-sm font-medium transition-colors hover:text-red-lit">{l.label}</a>
             ))}
           </nav>
           <div className="mb-8 flex flex-wrap justify-center gap-3">
             {socials.map(({ name: n, href, Icon }) => (
-              <Button key={n} asChild variant="outline" size="icon" className="rounded-full border-dashed bg-transparent hover:bg-primary hover:text-primary-foreground">
+              <Button key={n} asChild variant="outline" size="icon" className="rounded-full border-bone/35 bg-transparent hover:border-red hover:bg-red hover:text-bone">
                 <a href={href} target="_blank" rel="noopener noreferrer" aria-label={n}><Icon className="size-4" /></a>
               </Button>
             ))}
@@ -49,11 +49,11 @@ function StackedCircularFooter() {
             <form className="flex gap-2" onSubmit={onSubmit}>
               <div className="flex-grow">
                 <Label htmlFor="footer-name" className="sr-only">Your name</Label>
-                <Input id="footer-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" className="h-10 rounded-full border-dashed bg-transparent px-5" />
+                <Input id="footer-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" className="h-10 rounded-full border-bone/35 bg-transparent px-5" />
               </div>
               <Button type="submit" className="h-10 rounded-full px-5">Book a fitting</Button>
             </form>
-            <p className="mono mt-2 text-center text-muted-foreground">Opens WhatsApp. Nothing is sent until you press send there.</p>
+            <p className="label mt-2 text-center text-muted-foreground">Opens WhatsApp. Nothing is sent until you press send there.</p>
           </div>
           <div className="flex flex-col items-center gap-3 text-center">
             <p className="text-sm text-muted-foreground">© 2026 Signature Suits. All rights reserved.</p>

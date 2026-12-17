@@ -1,41 +1,21 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap, getLenis, reducedMotion } from '@/lib/motion'
+import { createCurtain, type CurtainState } from '@/lib/curtain'
 
-const STRIPS = 16
-
-/** One velvet panel built from vertical strips so it can gather into real folds. */
-function Panel({ side }: { side: 'l' | 'r' }) {
-  return (
-    <div data-panel={side} className="absolute top-0 h-full w-1/2" style={{ [side === 'l' ? 'left' : 'right']: 0 }}>
-      {Array.from({ length: STRIPS }, (_, i) => {
-        const k = side === 'l' ? i : STRIPS - 1 - i // k = distance from the outer edge
-        return (
-          <div
-            key={i}
-            data-strip={side}
-            data-k={k}
-            className="absolute top-0 h-full"
-            style={{
-              left: `${(i / STRIPS) * 100}%`,
-              width: `${100 / STRIPS + 0.6}%`,
-              transformOrigin: side === 'l' ? 'left center' : 'right center',
-              background: `linear-gradient(90deg, #12040706 0%, #2a080d 12%, #55141c ${30 + (i % 3) * 3}%, #7d2230 50%, #4a1119 66%, #230709 88%, #100305 100%)`,
-              boxShadow: 'inset -10px 0 18px -10px rgba(0,0,0,.65)',
-            }}
-          />
-        )
-      })}
-    </div>
-  )
-}
-
+/**
+ * Opening sequence. A velvet curtain, drawn as cloth (see lib/curtain.ts), is drawn back
+ * to reveal the paper stage. The logo rises, a needle stitches the name beside it, and the
+ * pair travels to the masthead where the hero takes over.
+ */
 export function Intro({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
 
   useLayoutEffect(() => {
     let finished = false
+    let tick: (() => void) | null = null
+    let onResize: (() => void) | null = null
     const ctx = gsap.context(() => {
-      const q = gsap.utils.selector(root)
       const html = document.documentElement
       const lenis = getLenis()
       lenis?.stop()
@@ -48,6 +28,9 @@ export function Intro({ onDone }: { onDone: () => void }) {
       const needle = lockup?.querySelector<SVGGElement>('[data-needle]')
       const thread = lockup?.querySelector<SVGPathElement>('[data-thread]')
       const nameSvg = lockup?.querySelector<SVGSVGElement>('[data-name]')
+      const light = root.current?.querySelector<HTMLElement>('[data-light]')
+      const tag = root.current?.querySelector<HTMLElement>('[data-tag]')
+      const skipBtn = root.current?.querySelector<HTMLButtonElement>('[data-skip]')
 
       const finish = () => {
         finished = true
@@ -56,16 +39,28 @@ export function Intro({ onDone }: { onDone: () => void }) {
         lenis?.start()
         onDone()
       }
+      if (!lockup || !logo || !clip || !fill || !outline || !needle || !thread || !nameSvg || !canvas.current || !light || !tag) { finish(); return }
 
-      if (!lockup || !logo || !clip || !fill || !outline || !needle || !thread || !nameSvg) { finish(); return }
+      // the cloth
+      const curtain = createCurtain(canvas.current)
+      const st: CurtainState = { gl: 0, gr: 0, exit: 0, lift: 0, ripple: 0.22 }
+      const clock = { t: 0 }
+      tick = () => { clock.t += gsap.ticker.deltaRatio() / 60; curtain.draw(st, clock.t) }
+      onResize = () => { curtain.resize(); curtain.draw(st, clock.t) }
+      window.addEventListener('resize', onResize)
+      curtain.draw(st, 0) // first frame is closed cloth, before anything paints
+      gsap.ticker.add(tick)
 
-      // Hero chrome waits behind the curtain.
+      // hero chrome waits behind the curtain
       const heroBits = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-bit]'))
       const navEl = document.querySelector<HTMLElement>('[data-nav]')
       gsap.set(heroBits, { autoAlpha: 0, y: 28 })
       gsap.set(navEl, { autoAlpha: 0, y: -16 })
+      const panel = document.querySelector<HTMLElement>('[data-hero-panel]')
+      if (panel) gsap.set(panel, { autoAlpha: 0 })
       gsap.set(fill, { opacity: 0 })
 
+      // lockup starts centred and larger; the logo alone sits in the middle until the name arrives
       const centerLockup = () => {
         gsap.set(lockup, { x: 0, y: 0, scale: 1 })
         const r = lockup.getBoundingClientRect()
@@ -73,113 +68,81 @@ export function Intro({ onDone }: { onDone: () => void }) {
         const dx = window.innerWidth / 2 - (r.left + r.width / 2)
         const dy = window.innerHeight / 2 - (r.top + r.height / 2)
         const s = window.innerWidth < 768 ? 1.25 : 1.75
-        // logo alone, centred: slide it right by half the free space
-        const logoShift = (r.width - lr.width) / 2
         gsap.set(lockup, { x: dx, y: dy, scale: s })
-        gsap.set(logo, { x: logoShift, opacity: 0, scale: 0.8 })
+        gsap.set(logo, { x: (r.width - lr.width) / 2, opacity: 0, scale: 0.8 })
       }
       centerLockup()
 
       // stitch driver
       const W = Number(nameSvg.viewBox.baseVal.width)
       const baseY = 64
-      const st = { p: 0 }
+      const sp = { p: 0 }
       gsap.set(clip, { attr: { width: 0 } })
       const drawNeedle = () => {
-        const x = st.p * W
-        const bob = Math.sin(st.p * Math.PI * 2 * (W / 38)) * 9
+        const x = sp.p * W
+        const bob = Math.sin(sp.p * Math.PI * 2 * (W / 38)) * 9
         const y = baseY * 0.55 + bob
-        gsap.set(needle, { x, y, rotation: Math.cos(st.p * Math.PI * 2 * (W / 38)) * 8 })
+        gsap.set(needle, { x, y, rotation: Math.cos(sp.p * Math.PI * 2 * (W / 38)) * 8 })
         thread.setAttribute('d', `M ${-Math.min(x, 56)} ${baseY * 0.62 - y + 8} Q ${-Math.min(x, 56) / 2} ${22} 0 ${4}`)
         gsap.set(clip, { attr: { width: x } })
       }
 
-      const skipBtn = root.current?.querySelector<HTMLButtonElement>('[data-skip]')
-
       const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, onComplete: finish })
 
-      // 0 — curtain closed, a held breath, then the cord is pulled
-      tl.from(q('[data-valance], [data-rod]'), { yPercent: -12, duration: 0.7, ease: 'power3.out' }, 0)
-        .from(q('[data-tag]'), { opacity: 0, y: 8, duration: 0.8 }, 0.2)
-        .to(q('[data-tag]'), { opacity: 0, duration: 0.4 }, 1.3)
+      // 0: closed. The cloth breathes, the house name appears
+      tl.from(tag, { opacity: 0, y: 8, duration: 0.9 }, 0.3)
+        .to(tag, { opacity: 0, duration: 0.5 }, 1.5)
+        // 1: the cord is pulled. A shudder runs through the cloth, then both halves draw back
+        .to(st, { ripple: 1, duration: 0.55, ease: 'power2.out' }, 1.35)
+        .to(st, { gl: 1, duration: 3.0, ease: 'power2.inOut' }, 1.6)
+        .to(st, { gr: 1, duration: 3.0, ease: 'power2.inOut' }, 1.72)
+        .to(st, { ripple: 0.12, duration: 3.4, ease: 'sine.out' }, 1.9)
+        .fromTo(light, { opacity: 0 }, { opacity: 1, duration: 2.6, ease: 'power1.inOut' }, 1.8)
 
-      // 1 — the curtain gathers: leading edge first, the rest drag behind
-      ;(['l', 'r'] as const).forEach((side) => {
-        const strips = q(`[data-strip="${side}"]`) as HTMLElement[]
-        const w = strips[0].getBoundingClientRect().width
-        strips.forEach((el) => {
-          const k = Number(el.dataset.k)
-          const lead = k / (STRIPS - 1) // 1 = leading edge (centre side)
-          const dir = side === 'l' ? -1 : 1
-          const gatherX = dir * k * w * 0.88 // pull toward the outer edge so strips overlap
-          tl.to(el, {
-            x: gatherX,
-            scaleX: 1 - lead * 0.12,
-            skewX: dir * -5 * lead,
-            duration: 2.5,
-            ease: 'power2.inOut',
-          }, 1.5 + (STRIPS - 1 - k) * 0.012)
-          tl.to(el, { skewX: 0, duration: 0.9, ease: 'sine.out' }, 3.5 + (STRIPS - 1 - k) * 0.012)
-        })
-      })
-      tl.to(q('[data-hem]'), { opacity: 0, duration: 1 }, 2.6)
-        .fromTo(q('[data-light]'), { opacity: 0 }, { opacity: 1, duration: 2.2, ease: 'power1.inOut' }, 1.7)
+        // 2: the logo rises into the light
+        .to(logo, { opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' }, 3.5)
 
-      // 2 — the logo rises into the light
-      tl.to(logo, { opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' }, 3.2)
+        // 3: logo steps left, the name is stitched to its right
+        .to(logo, { x: 0, duration: 1.1, ease: 'power3.inOut' }, 4.6)
+        .set(needle, { opacity: 1 }, 4.7)
+        .to(sp, { p: 1, duration: 2.5, ease: 'none', onUpdate: drawNeedle }, 4.8)
+        .to(fill, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 6.9)
+        .to(needle, { opacity: 0, x: W + 50, y: -30, duration: 0.7, ease: 'power2.in' }, 7.1)
+        .to(outline, { opacity: 0.55, duration: 0.6 }, 7.1)
 
-      // 3 — logo steps left, the name is stitched to its right
-      tl.to(logo, { x: 0, duration: 1.1, ease: 'power3.inOut' }, 4.3)
-        .set(needle, { opacity: 1 }, 4.4)
-        .to(st, { p: 1, duration: 2.6, ease: 'none', onUpdate: drawNeedle }, 4.5)
-        .to(fill, { opacity: 1, duration: 0.8, ease: 'power1.out' }, 6.7)
-        .to(needle, { opacity: 0, x: W + 50, y: -30, duration: 0.7, ease: 'power2.in' }, 6.9)
-        .to(outline, { opacity: 0.55, duration: 0.6 }, 6.9)
+        // 4: the lockup travels to the masthead, the curtains slide off, the pelmet lifts, the hero arrives
+        .to(lockup, { x: 0, y: 0, scale: 1, duration: 1.4, ease: 'power3.inOut' }, 8.1)
+        .to(st, { exit: 1, duration: 1.3, ease: 'power3.in' }, 8.2)
+        .to(st, { lift: 1, duration: 1.1, ease: 'power3.in' }, 8.4)
+        .to(light, { opacity: 0, duration: 0.8 }, 8.6)
+        .to(root.current, { autoAlpha: 0, duration: 0.25 }, 9.55)
+        .to(navEl, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 9.0)
+        .to(panel ?? {}, { autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 8.6)
+        .to(heroBits, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: 'power3.out' }, 9.0)
 
-      // 4 — lockup travels to its place in the hero, curtains leave, hero arrives
-      tl.to(lockup, { x: 0, y: 0, scale: 1, duration: 1.4, ease: 'power3.inOut' }, 7.9)
-        .to(q('[data-panel="l"]'), { xPercent: -110, duration: 1.2, ease: 'power3.in' }, 8.0)
-        .to(q('[data-panel="r"]'), { xPercent: 110, duration: 1.2, ease: 'power3.in' }, 8.0)
-        .to(q('[data-valance], [data-rod]'), { yPercent: -120, duration: 1, ease: 'power3.in' }, 8.1)
-        .to(root.current, { autoAlpha: 0, duration: 0.3 }, 9.3)
-        
-        .to(navEl, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out' }, 8.8)
-        .to(heroBits, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.09, ease: 'power3.out' }, 8.8)
-
-      const skip = () => {
-        tl.progress(1)
-      }
+      const skip = () => { tl.progress(1) }
       skipBtn?.addEventListener('click', skip)
       const key = (e: KeyboardEvent) => { if (e.key === 'Escape') skip() }
       window.addEventListener('keydown', key)
       return () => { skipBtn?.removeEventListener('click', skip); window.removeEventListener('keydown', key) }
     }, root)
-    return () => { if (finished) ctx.kill(); else ctx.revert() }
+    return () => {
+      if (tick) gsap.ticker.remove(tick)
+      if (onResize) window.removeEventListener('resize', onResize)
+      if (finished) ctx.kill()
+      else ctx.revert()
+    }
   }, [onDone])
 
   if (reducedMotion()) return null
 
   return (
-    <div ref={root} className="pointer-events-auto fixed inset-0 z-[100] overflow-hidden" aria-hidden="false" role="presentation">
-      {/* stage light, visible through the opening */}
-      <div data-light className="absolute inset-0 opacity-0" style={{ background: 'radial-gradient(60% 55% at 50% 52%, rgba(211,173,106,.22), rgba(11,9,8,0) 70%)', mixBlendMode: 'screen' }} />
-      <Panel side="l" />
-      <Panel side="r" />
-      {/* velvet pile + vertical fold noise */}
-      <div className="pointer-events-none absolute inset-0 mix-blend-overlay opacity-40" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")" }} data-hem />
-      {/* floor shadow */}
-      <div data-hem className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4" style={{ background: 'linear-gradient(to top, rgba(0,0,0,.7), transparent)' }} />
-      {/* pelmet and brass rod */}
-      <div data-valance className="absolute inset-x-0 top-0 h-[13vh] min-h-[84px]" style={{
-        background: 'linear-gradient(180deg,#1c0508 0%,#3a0d14 70%,#2a080d 100%)',
-        WebkitMask: 'radial-gradient(circle at 50% 100%, transparent 0, transparent 0) , radial-gradient(48px 26px at 48px 100%, #0000 98%, #000) 0 100%/96px 52px repeat-x',
-        boxShadow: '0 18px 30px -12px rgba(0,0,0,.8)',
-      }}>
-        <div className="absolute inset-x-0 bottom-2 h-px opacity-60" style={{ background: 'repeating-linear-gradient(90deg,#d3ad6a 0 10px,transparent 10px 18px)' }} />
-      </div>
-      <div data-rod className="absolute inset-x-0 top-[calc(13vh-2px)] h-[6px]" style={{ background: 'linear-gradient(#e6c98f,#8a6420 60%,#4a3410)', boxShadow: '0 4px 10px rgba(0,0,0,.6)' }} />
-      <p data-tag className="mono absolute inset-x-0 bottom-[12vh] text-center text-gold/90">Signature Suits, Bulawayo</p>
-      <button data-skip type="button" className="mono absolute bottom-6 right-6 rounded-full border border-dashed border-gold/50 px-4 py-2 text-gold/90 transition-colors hover:bg-gold hover:text-ink md:bottom-8 md:right-10">Skip intro</button>
+    <div ref={root} className="fixed inset-0 z-[100] overflow-hidden" role="region" aria-label="Opening animation">
+      {/* the stage light on the paper behind the cloth */}
+      <div data-light aria-hidden className="pointer-events-none absolute inset-0 opacity-0" style={{ background: 'radial-gradient(58% 62% at 50% 50%, rgba(255,252,244,.55), rgba(251,248,241,0) 62%), radial-gradient(120% 100% at 50% 50%, rgba(14,27,54,0) 55%, rgba(14,27,54,.22) 100%)' }} />
+      <canvas ref={canvas} aria-hidden className="absolute inset-0" />
+      <p data-tag className="label absolute inset-x-0 bottom-[13vh] text-center tracking-[0.18em] text-tape/90">SIGNATURE SUITS · BULAWAYO</p>
+      <button data-skip type="button" className="label absolute bottom-6 right-6 rounded-full bg-tape px-4 py-2 font-medium text-ink transition-colors hover:bg-bone md:bottom-8 md:right-10">Skip intro</button>
     </div>
   )
 }

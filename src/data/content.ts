@@ -47,15 +47,27 @@ export const rack = [
 ].map((r) => ({ ...r, href: waLink(`I'd like a quote on ${r.title.toLowerCase()}.`) }))
 
 /** Lookbook: people and pieces, no prices. Pieces describe what is visible in each frame. */
+const img = (name: string, small: number, large: number) => ({
+  src: `/img/${name}-${large}.webp`,
+  srcSet: `/img/${name}-${small}.webp ${small}w, /img/${name}-${large}.webp ${large}w`,
+})
+
 export const looks = [
-  { n: '01', src: '/img/snowy.webp', title: 'The Snowy three-piece', person: 'Sipho “Snowy” Ncube, brand ambassador', note: 'Navy three-piece with a peak lapel, red tie and a silver lapel chain.', pieces: ['3-piece suit', 'Peak-lapel jacket', 'Waistcoat', 'Lapel chain', 'Pocket square'] },
-  { n: '02', src: '/img/look-tuxedo.webp', title: 'Black tie, shawl lapel', person: 'Evening tuxedo', note: 'A black tuxedo with a satin shawl lapel edged in sparkle, finished with a velvet bow tie.', pieces: ['Tuxedo', 'Satin shawl lapel', 'Waistcoat', 'Velvet bow tie'] },
-  { n: '03', src: '/img/look-gold.webp', title: 'The gold-beaded dinner jacket', person: 'Sipho “Snowy” Ncube, brand ambassador', note: 'A double-breasted black jacket worked in gold beading along the lapel, sleeves and hem.', pieces: ['Double-breasted jacket', 'Beaded shawl lapel', 'Bow tie', 'Black trousers'] },
-  { n: '04', src: '/img/look-cream.webp', title: 'Cream double-breasted', person: 'Summer blazer', note: 'A cream double-breasted blazer with horn buttons, worn with chocolate trousers.', pieces: ['Double-breasted blazer', 'Horn buttons', 'Brown trousers', 'White shirt'] },
-  { n: '05', src: '/img/look-navy.webp', title: 'Textured navy two-piece', person: 'Business and dinners', note: 'A navy textured two-piece with a peak lapel, a red patterned tie and matching pocket square.', pieces: ['2-piece suit', 'Peak-lapel jacket', 'Navy shirt', 'Patterned tie', 'Pocket square'] },
-  { n: '06', src: '/img/look-trio.webp', title: 'Three suits, three colours', person: 'The groomsmen set', note: 'Charcoal, blue and chestnut three-piece suits, fitted together as a wedding party.', pieces: ['3-piece suits', 'Printed ties', 'Pocket squares', 'Leather shoes'] },
-  { n: '07', src: '/img/look-plaid.webp', title: 'Plaid jacket, tan trousers', person: 'Sipho “Snowy” Ncube, brand ambassador', note: 'A brown plaid jacket over tan trousers, with polished brown leather lace-ups.', pieces: ['Plaid jacket', 'Tan trousers', 'Leather lace-ups', 'Shirt and tie'] },
+  { n: '01', ...img('snowy', 560, 960), title: 'The Snowy three-piece', person: 'Sipho “Snowy” Ncube, brand ambassador', note: 'Navy three-piece with a peak lapel, red tie and a silver lapel chain.', pieces: ['3-piece suit', 'Peak-lapel jacket', 'Waistcoat', 'Lapel chain', 'Pocket square'] },
+  { n: '02', ...img('look-tuxedo', 640, 1200), title: 'Black tie, shawl lapel', person: 'Evening tuxedo', note: 'A black tuxedo with a satin shawl lapel edged in sparkle, finished with a velvet bow tie.', pieces: ['Tuxedo', 'Satin shawl lapel', 'Waistcoat', 'Velvet bow tie'] },
+  { n: '03', ...img('look-gold', 560, 836), title: 'The gold-beaded dinner jacket', person: 'Sipho “Snowy” Ncube, brand ambassador', note: 'A double-breasted black jacket worked in gold beading along the lapel, sleeves and hem.', pieces: ['Double-breasted jacket', 'Beaded shawl lapel', 'Bow tie', 'Black trousers'] },
+  { n: '04', ...img('look-cream', 640, 1200), title: 'Cream double-breasted', person: 'Summer blazer', note: 'A cream double-breasted blazer with horn buttons, worn with chocolate trousers.', pieces: ['Double-breasted blazer', 'Horn buttons', 'Brown trousers', 'White shirt'] },
+  { n: '05', ...img('look-navy', 640, 1200), title: 'Textured navy two-piece', person: 'Business and dinners', note: 'A navy textured two-piece with a peak lapel, a red patterned tie and matching pocket square.', pieces: ['2-piece suit', 'Peak-lapel jacket', 'Navy shirt', 'Patterned tie', 'Pocket square'] },
+  { n: '06', ...img('look-trio', 640, 1200), title: 'Three suits, three colours', person: 'The groomsmen set', note: 'Charcoal, blue and chestnut three-piece suits, fitted together as a wedding party.', pieces: ['3-piece suits', 'Printed ties', 'Pocket squares', 'Leather shoes'] },
 ].map((l) => ({ ...l, href: waLink(`I'd like to ask about the look: ${l.title}.`) }))
+
+/** The ambassador portrait: Sipho in a brown plaid jacket, seated beside a gold watch stand. */
+export const ambassador = {
+  src: '/img/ambassador-888.webp',
+  srcSet: '/img/ambassador-560.webp 560w, /img/ambassador-888.webp 888w',
+  alt: 'Sipho Snowy Ncube seated on a polished floor in a brown plaid jacket, tan trousers and brown leather lace-ups, holding a gold watch stand',
+  pieces: ['Plaid jacket', 'Tan trousers', 'Leather lace-ups', 'Shirt and tie'],
+}
 
 export const reviews = [
   { name: 'Thandi Banda', stars: 5, long: true, body: [

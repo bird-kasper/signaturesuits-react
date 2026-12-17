@@ -23,7 +23,7 @@ export function Lockup({ className = '' }: { className?: string }) {
       setBox({ w: Math.ceil(b.width + 12), h: Math.ceil(FS * 1.3) })
     }
     const f = document.fonts
-    if (f?.load) f.load(`italic 600 ${FS}px "Fraunces Variable"`).then(() => f.ready).then(measure).catch(measure)
+    if (f?.load) f.load(`italic 600 ${FS}px "Bodoni Moda Variable"`).then(() => f.ready).then(measure).catch(measure)
     else measure()
     return () => { alive = false }
   }, [])
@@ -49,17 +49,17 @@ export function Lockup({ className = '' }: { className?: string }) {
           </clipPath>
         </defs>
         <g clipPath="url(#stitch-clip)">
-          <text ref={outline} data-outline x="2" y={base} fill="none" stroke="#d3ad6a" strokeWidth="1.6" strokeDasharray="5 4.5" strokeLinecap="round"
-            style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontWeight: 600, fontSize: FS, letterSpacing: '-0.01em' }}>{NAME}</text>
+          <text ref={outline} data-outline x="2" y={base} fill="none" stroke="#c1301a" strokeWidth="1.7" strokeDasharray="5 4.5" strokeLinecap="round"
+            style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontWeight: 600, fontSize: FS, letterSpacing: '-0.015em' }}>{NAME}</text>
         </g>
-        <text data-fill x="2" y={base} fill="#f2ebdd" opacity={still ? 1 : 0}
-          style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontWeight: 600, fontSize: FS, letterSpacing: '-0.01em' }}>{NAME}</text>
+        <text data-fill x="2" y={base} fill="#101a2e" opacity={still ? 1 : 0}
+          style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontWeight: 600, fontSize: FS, letterSpacing: '-0.015em' }}>{NAME}</text>
         {/* needle + thread, positioned by the intro */}
         <g data-needle opacity="0" style={{ transformBox: 'fill-box' }}>
-          <path data-thread d="M0 0" fill="none" stroke="#d3ad6a" strokeWidth="1.4" strokeLinecap="round" />
+          <path data-thread d="M0 0" fill="none" stroke="#c1301a" strokeWidth="1.4" strokeLinecap="round" />
           <g data-needle-body>
-            <rect x="-2" y="-2" width="3.5" height="46" rx="1.75" fill="#e6c98f" transform="rotate(32)" />
-            <ellipse cx="0" cy="40" rx="1.4" ry="5" fill="#0b0908" transform="rotate(32)" />
+            <rect x="-2" y="-2" width="3.5" height="46" rx="1.75" fill="#0e1b36" transform="rotate(32)" />
+            <ellipse cx="0" cy="40" rx="1.4" ry="5" fill="#f3eee3" transform="rotate(32)" />
           </g>
         </g>
       </svg>

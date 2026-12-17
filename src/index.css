@@ -1,68 +1,81 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fraunces/wght.css";
-@import "@fontsource-variable/fraunces/wght-italic.css";
-@import "@fontsource-variable/inter-tight/wght.css";
+@import "@fontsource-variable/bodoni-moda/wght.css";
+@import "@fontsource-variable/bodoni-moda/wght-italic.css";
+@import "@fontsource-variable/hanken-grotesk/wght.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 
 /* ---------------------------------------------------------------
-   Signature Suits: design tokens
-   Vintage atelier meets fitting-room HUD.
-   Fonts (3): Fraunces (display), Inter Tight (text), JetBrains Mono (measurements)
-   Signature detail: the running stitch (dashed gold hairlines).
+   Signature Suits: "The Cutting Table"
+   A tailor's bench. Pattern paper, navy cloth, a chalk-red mark,
+   and the tape measure that runs through the whole page.
+   Fonts (3): Bodoni Moda (display), Hanken Grotesk (text), JetBrains Mono (measurements)
 ---------------------------------------------------------------- */
 :root {
-  --ink: #0b0908;
-  --ink-2: #14100e;
-  --ink-3: #1d1714;
-  --velvet: #3a0d14;
-  --velvet-2: #1c0508;
-  --gold: #d3ad6a;
-  --gold-2: #e6c98f;
-  --gold-deep: #7a5620;
-  --paper: #efe6d4;
-  --paper-2: #e4d8c1;
-  --cream: #f2ebdd;
-  --chalk: #a89e91;
-  --chalk-deep: #5e544a;
-  --line-dark: rgba(242, 235, 221, 0.14);
-  --line-paper: rgba(23, 19, 15, 0.18);
+  --paper: #f3eee3;
+  --paper-2: #e9e2d2;
+  --bone: #fbf8f1;
+  --ink: #101a2e;
+  --ink-soft: #44506a;
+  --navy: #0e1b36;
+  --navy-2: #152445;
+  --night: #091126;
+  --mist: #a9b4cc;
+  --red: #c1301a;
+  --red-lit: #ff7358;
+  --tape: #efe3b9;
+  --line: rgba(16, 26, 46, 0.16);
+  --line-lit: rgba(251, 248, 241, 0.18);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* shadcn semantic tokens, mapped to the atelier palette (footer is dark) */
-  --background: var(--ink);
-  --foreground: var(--cream);
-  --primary: var(--gold);
-  --primary-foreground: var(--ink);
-  --muted-foreground: var(--chalk);
-  --border: var(--line-dark);
-  --input: rgba(242, 235, 221, 0.22);
-  --ring: var(--gold);
-  --accent: rgba(211, 173, 106, 0.12);
-  --accent-foreground: var(--cream);
-  --secondary: var(--ink-3);
-  --secondary-foreground: var(--cream);
-  --destructive: #d4685c;
+  /* shadcn semantic tokens (light surfaces by default) */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--navy);
+  --primary-foreground: var(--bone);
+  --muted-foreground: var(--ink-soft);
+  --border: var(--line);
+  --input: rgba(16, 26, 46, 0.3);
+  --ring: var(--red);
+  --accent: rgba(16, 26, 46, 0.06);
+  --accent-foreground: var(--ink);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --destructive: var(--red);
   --radius: 0.5rem;
 }
 
+/* dark surfaces (footer) remap the same shadcn tokens */
+.theme-night {
+  --background: var(--night);
+  --foreground: var(--bone);
+  --primary: var(--red);
+  --primary-foreground: var(--bone);
+  --muted-foreground: var(--mist);
+  --border: var(--line-lit);
+  --input: rgba(251, 248, 241, 0.3);
+  --ring: var(--red-lit);
+  --accent: rgba(251, 248, 241, 0.08);
+  --accent-foreground: var(--bone);
+}
+
 @theme inline {
-  --font-display: "Fraunces Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-sans: "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bodoni Moda Variable", "Didot", "Bodoni 72", "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-velvet: var(--velvet);
-  --color-gold: var(--gold);
-  --color-gold-2: var(--gold-2);
-  --color-gold-deep: var(--gold-deep);
   --color-paper: var(--paper);
   --color-paper-2: var(--paper-2);
-  --color-cream: var(--cream);
-  --color-chalk: var(--chalk);
+  --color-bone: var(--bone);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-night: var(--night);
+  --color-mist: var(--mist);
+  --color-red: var(--red);
+  --color-red-lit: var(--red-lit);
+  --color-tape: var(--tape);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -77,88 +90,100 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-destructive: var(--destructive);
-  --color-popover: var(--ink-2);
-  --color-popover-foreground: var(--cream);
-  --color-card: var(--ink-2);
-  --color-card-foreground: var(--cream);
-  --color-muted: var(--ink-3);
+  --color-popover: var(--bone);
+  --color-popover-foreground: var(--ink);
+  --color-card: var(--bone);
+  --color-card-foreground: var(--ink);
+  --color-muted: var(--paper-2);
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 }
 
 @layer base {
-  *, *::before, *::after { box-sizing: border-box; border-color: var(--line-dark); }
-  html {
-    background: var(--ink);
-    -webkit-text-size-adjust: 100%;
-    overflow-x: clip;
-  }
+  *, *::before, *::after { box-sizing: border-box; border-color: var(--line); }
+  html { background: var(--paper); -webkit-text-size-adjust: 100%; overflow-x: clip; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   .lenis.lenis-stopped { overflow: hidden; }
   body {
-    margin: 0;
-    background: var(--ink);
-    color: var(--cream);
-    font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.6;
-    overflow-x: clip;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--font-sans); font-size: 17px; line-height: 1.6; overflow-x: clip;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
   }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1; letter-spacing: -0.025em; margin: 0; overflow-wrap: break-word; }
   p { margin: 0; }
   img { display: block; max-width: 100%; }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  ::selection { background: var(--gold); color: var(--ink); }
-  :focus-visible { outline: 2px dashed var(--gold); outline-offset: 4px; border-radius: 2px; }
-  .on-paper :focus-visible { outline-color: var(--gold-deep); }
+  ::selection { background: var(--red); color: var(--bone); }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 2px; }
+  .on-dark :focus-visible, .theme-night :focus-visible { outline-color: var(--red-lit); }
 }
 
 @layer components {
-  .wrap { width: min(100% - 2.5rem, 1280px); margin-inline: auto; }
-  @media (min-width: 768px) { .wrap { width: min(100% - 5rem, 1280px); } }
+  .wrap { width: min(100% - 2.5rem, 1240px); margin-inline: auto; }
+  @media (min-width: 768px) { .wrap { width: min(100% - 5rem, 1240px); } }
 
-  /* mono label: sentence case, small, lightly tracked */
-  .mono { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.02em; }
+  /* measurements and small labels */
+  .label { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.01em; line-height: 1.4; }
+  .h-display { font-size: clamp(2.5rem, 5.4vw, 4.9rem); }
 
-  /* the running stitch */
-  .stitch-h { height: 0; border-top: 1.5px dashed currentColor; opacity: 0.5; }
-  .stitch-box { border: 1.5px dashed color-mix(in srgb, currentColor 40%, transparent); }
-
-  /* corner marks, fitting-room registration */
-  .reg { position: relative; }
-  .reg::before, .reg::after {
-    content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
-    border: 0 solid var(--gold); opacity: 0.85; z-index: 2;
+  /* the tape measure: ticks every 8px, a longer mark every 40px */
+  .ticks {
+    background-image:
+      linear-gradient(90deg, currentColor 1px, transparent 1px),
+      linear-gradient(90deg, currentColor 1.5px, transparent 1.5px);
+    background-size: 8px 7px, 40px 14px;
+    background-repeat: repeat-x;
+    background-position: 0 0;
   }
-  .reg::before { top: -1px; left: -1px; border-top-width: 1.5px; border-left-width: 1.5px; }
-  .reg::after { bottom: -1px; right: -1px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-
-  .btn-gold {
-    display: inline-flex; align-items: center; gap: 0.6rem; justify-content: center;
-    min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
-    background: var(--gold); color: var(--ink); font-weight: 600; font-size: 0.95rem;
-    transition: background-color .3s var(--ease), transform .3s var(--ease);
+  .ticks-v {
+    background-image:
+      linear-gradient(0deg, currentColor 1px, transparent 1px),
+      linear-gradient(0deg, currentColor 1.5px, transparent 1.5px);
+    background-size: 7px 8px, 14px 40px;
+    background-repeat: repeat-y;
   }
-  .btn-gold:hover { background: var(--gold-2); transform: translateY(-2px); }
-  .btn-gold:active { transform: translateY(0) scale(0.98); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 50px; padding: 0 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+    background: var(--navy); color: var(--bone);
+    transition: background-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .btn:hover { background: var(--red); transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(193, 48, 26, .8); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn-red { background: var(--red); }
+  .btn-red:hover { background: var(--navy); }
+  .btn-bone { background: var(--bone); color: var(--ink); }
+  .btn-bone:hover { background: var(--red-lit); color: var(--night); box-shadow: 0 10px 22px -12px rgba(255, 115, 88, .8); }
   .btn-line {
-    display: inline-flex; align-items: center; gap: 0.6rem; justify-content: center;
-    min-height: 48px; padding: 0 1.5rem; border-radius: 999px;
-    border: 1.5px dashed currentColor; font-weight: 500; font-size: 0.95rem;
-    transition: background-color .3s var(--ease), color .3s var(--ease);
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 50px; padding: 0 1.6rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+    border: 1.5px solid currentColor;
+    transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
   }
-  .btn-line:hover { background: var(--cream); color: var(--ink); border-style: solid; }
-  .on-paper .btn-line:hover { background: var(--ink); color: var(--paper); }
+  .btn-line:hover { background: var(--ink); color: var(--bone); border-color: var(--ink); transform: translateY(-2px); }
+  .on-dark .btn-line:hover { background: var(--bone); color: var(--night); border-color: var(--bone); }
+
+  /* pattern-maker's grainline: a line with arrowheads at both ends */
+  .grain { position: relative; width: 1.5px; background: currentColor; }
+  .grain::before, .grain::after { content: ""; position: absolute; left: 50%; width: 9px; height: 9px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; }
+  .grain::before { top: 0; transform: translate(-50%, 0) rotate(45deg); }
+  .grain::after { bottom: 0; transform: translate(-50%, 0) rotate(225deg); }
+
+  /* paper grid, faint, like a pattern-cutting table */
+  .paper-grid {
+    background-image:
+      linear-gradient(rgba(16, 26, 46, .045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(16, 26, 46, .045) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
 }
 
-/* Pre-intro state, set by JS only, so no-JS visitors and crawlers see everything */
+/* Pre-intro state: set by JS only, so no-JS visitors and crawlers see everything */
 html.intro-pending [data-intro-hide] { opacity: 0; }
 html.intro-pending { overflow: hidden; }
 
