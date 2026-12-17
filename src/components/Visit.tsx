@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react'
-import { MapPin, Clock, Phone, Mail } from 'lucide-react'
+import { MapPin, Clock } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { site, services } from '@/data/content'
 import { waLink } from '@/lib/whatsapp'
 import { Reveal } from './Reveal'
-import { WhatsappIcon, InstagramIcon, FacebookIcon, TiktokIcon, PinterestIcon, LinktreeIcon } from './icons'
+import { WhatsappIcon } from './icons'
 
 const field = 'mt-1.5 w-full rounded-none border-0 border-b-2 border-ink/35 bg-transparent px-0 py-2.5 text-base text-ink placeholder:text-ink-soft/70 focus-visible:border-red focus-visible:outline-none focus-visible:ring-0 aria-[invalid=true]:border-red'
 
@@ -70,31 +70,41 @@ export function Visit() {
         </Reveal>
       </section>
 
-      <section id="contact" aria-labelledby="contact-title" className="on-dark relative bg-red py-24 text-bone md:py-32">
-        <Reveal className="wrap">
-          <p data-r className="label text-bone/90">06 / Contact</p>
-          <h2 data-r id="contact-title" className="h-display mt-5">Talk to us.</h2>
-          <p data-r className="mt-5 max-w-[44ch] text-bone/90">Call, message or visit the shop, whichever is easiest for you.</p>
-          <ul data-r className="mt-12 grid border-t border-bone/40 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { k: 'Phone', v: site.phoneDisplay, href: `tel:${site.phoneIntl}`, I: Phone },
-              { k: 'WhatsApp', v: site.whatsappDisplay, href: waLink("I'd like to enquire about a suit."), I: WhatsappIcon },
-              { k: 'Email', v: site.email, href: `mailto:${site.email}`, I: Mail },
-              { k: 'Instagram', v: '@signaturesuitszw', href: site.socials.instagram, I: InstagramIcon },
-              { k: 'Facebook', v: 'Signature Suits', href: site.socials.facebook, I: FacebookIcon },
-              { k: 'TikTok', v: '@signature.suitts', href: site.socials.tiktok, I: TiktokIcon },
-              { k: 'Pinterest', v: 'Signature Suits', href: site.socials.pinterest, I: PinterestIcon },
-              { k: 'All links', v: 'linktr.ee/signaturesuits', href: site.linktree, I: LinktreeIcon },
-              { k: 'WhatsApp group', v: 'Join the group', href: site.catalogue, I: WhatsappIcon },
-            ].map(({ k, v, href, I }) => (
-              <li key={k} className="border-b border-bone/40 sm:odd:border-r sm:odd:pr-6 lg:border-r lg:pr-6 lg:[&:nth-child(3n)]:border-r-0">
-                <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group flex items-center gap-4 py-6 transition-transform duration-300 hover:translate-x-1">
-                  <I className="size-6 shrink-0 text-bone" />
-                  <span><span className="label block text-bone/85">{k}</span><span className="break-all font-display text-xl font-medium underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-bone md:text-2xl">{v}</span></span>
-                </a>
-              </li>
-            ))}
-          </ul>
+      <section id="contact" aria-labelledby="contact-title" className="border-t border-ink/15 bg-bone py-20 md:py-28">
+        <Reveal className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <div>
+            <p data-r className="label text-ink-soft">06 / Contact</p>
+            <h2 data-r id="contact-title" className="h-display mt-5">Talk to us.</h2>
+            <p data-r className="mt-5 max-w-[36ch] text-ink-soft">Call, message or visit the shop, whichever is easiest for you.</p>
+          </div>
+          <div data-r>
+            <ul className="border-t border-ink/20">
+              {[
+                { k: 'Phone', v: site.phoneDisplay, href: `tel:${site.phoneIntl}` },
+                { k: 'WhatsApp', v: site.whatsappDisplay, href: waLink("I'd like to enquire about a suit.") },
+                { k: 'Email', v: site.email, href: `mailto:${site.email}` },
+              ].map(({ k, v, href }) => (
+                <li key={k} className="border-b border-ink/20">
+                  <a href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-5 transition-colors hover:text-red">
+                    <span className="label text-ink-soft">{k}</span>
+                    <span className="break-all font-display text-2xl font-medium md:text-3xl">{v}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-[0.95rem]">
+              {[
+                { k: 'Instagram', href: site.socials.instagram },
+                { k: 'Facebook', href: site.socials.facebook },
+                { k: 'TikTok', href: site.socials.tiktok },
+                { k: 'Pinterest', href: site.socials.pinterest },
+                { k: 'All links', href: site.linktree },
+                { k: 'WhatsApp group', href: site.catalogue },
+              ].map(({ k, href }) => (
+                <li key={k}><a href={href} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-ink/30 decoration-1 underline-offset-4 transition-colors hover:text-red hover:decoration-red">{k}</a></li>
+              ))}
+            </ul>
+          </div>
         </Reveal>
       </section>
     </>

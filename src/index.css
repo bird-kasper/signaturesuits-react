@@ -23,6 +23,15 @@
   --red: #c1301a;
   --red-lit: #ff7358;
   --tape: #efe3b9;
+  --parch: #e9dcbb;
+  --parch-hi: #f6edd3;
+  --sepia: #5a4328;
+  --gilt: #a8801f;
+  --foxing: rgba(140, 100, 40, 0.14);
+  --parch-shade: rgba(130, 95, 40, 0.3);
+  --wax-hi: #e0553b;
+  --wax-lo: #7e1f10;
+  --seal-ink: #f8ecdf;
   --line: rgba(16, 26, 46, 0.16);
   --line-lit: rgba(251, 248, 241, 0.18);
 
@@ -76,6 +85,9 @@
   --color-red: var(--red);
   --color-red-lit: var(--red-lit);
   --color-tape: var(--tape);
+  --color-parch: var(--parch);
+  --color-sepia: var(--sepia);
+  --color-gilt: var(--gilt);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -189,4 +201,29 @@ html.intro-pending { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@layer components {
+  .letter { position: relative; background:
+      radial-gradient(120% 90% at 8% 0%, var(--parch-hi), transparent 58%),
+      radial-gradient(80% 60% at 100% 100%, var(--parch-shade), transparent 62%),
+      radial-gradient(circle at 80% 24%, var(--foxing) 0 1.5%, transparent 3.2%),
+      radial-gradient(circle at 16% 74%, var(--foxing) 0 1.2%, transparent 2.8%),
+      var(--parch);
+    box-shadow: inset 0 0 64px var(--parch-shade), 0 30px 50px -30px var(--night);
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .letter::after { content: ""; position: absolute; inset: 6px; border: 1px solid var(--sepia); opacity: .3; pointer-events: none; }
+  .letter:hover { transform: translateY(-3px); box-shadow: inset 0 0 64px var(--parch-shade), 0 38px 56px -30px var(--night); }
+  .letter [data-rule] { position: absolute; background: var(--sepia); opacity: .6; pointer-events: none; }
+  .letter [data-rule="t"], .letter [data-rule="b"] { left: 11px; right: 11px; height: 1px; transform-origin: left center; }
+  .letter [data-rule="l"], .letter [data-rule="r"] { top: 11px; bottom: 11px; width: 1px; transform-origin: center top; }
+  .letter [data-rule="t"] { top: 11px; } .letter [data-rule="b"] { bottom: 11px; transform-origin: right center; }
+  .letter [data-rule="l"] { left: 11px; transform-origin: center bottom; } .letter [data-rule="r"] { right: 11px; }
+  .dropcap > p:first-child::first-letter { float: left; font-family: var(--font-display); font-weight: 600; font-size: 3.2em; line-height: .8; padding: .08em .1em 0 0; color: var(--red); }
+  .seal { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; flex: none;
+    border-radius: 52% 48% 50% 50% / 50% 53% 47% 50%; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.4rem;
+    color: var(--seal-ink); background: radial-gradient(circle at 34% 30%, var(--wax-hi) 0%, var(--red) 46%, var(--wax-lo) 100%);
+    box-shadow: 0 2px 0 var(--wax-lo), 0 10px 14px -6px var(--wax-lo), inset 0 0 0 3px var(--parch-shade); text-shadow: 0 1px 0 var(--wax-lo);
+    transition: transform .5s var(--ease); }
+  .letter:hover .seal { transform: rotate(-14deg) scale(1.06); }
 }
