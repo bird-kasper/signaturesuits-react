@@ -4,6 +4,7 @@ import { gsap, scrollToId } from '@/lib/motion'
 import { nav, site } from '@/data/content'
 import { waLink } from '@/lib/whatsapp'
 import { WhatsappIcon } from './icons'
+import { asset } from '@/lib/asset'
 
 export function Nav() {
   const [open, setOpen] = useState(false)
@@ -45,7 +46,7 @@ export function Nav() {
         <div className="wrap flex h-16 items-center justify-between md:h-[70px]">
           <a href="#top" onClick={(e) => { e.preventDefault(); scrollToId('top') }} aria-label="Signature Suits, back to top"
             className={`flex items-center gap-3 transition-opacity duration-500 ${solid ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
-            <img src="/img/logo.webp" alt="" width={36} height={34} className="h-9 w-auto" />
+            <img src={asset('img/logo.webp')} alt="" width={36} height={34} className="h-9 w-auto" />
             <span className="font-display text-xl font-semibold italic">Signature Suits</span>
           </a>
           <nav aria-label="Primary" className="ml-auto hidden items-center gap-8 lg:flex">

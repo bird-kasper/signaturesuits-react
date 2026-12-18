@@ -6,6 +6,7 @@ import { InstagramIcon, FacebookIcon, TiktokIcon, PinterestIcon, WhatsappIcon } 
 import { nav, site } from '@/data/content'
 import { scrollToId } from '@/lib/motion'
 import { waLink } from '@/lib/whatsapp'
+import { asset } from '@/lib/asset'
 
 const socials = [
   { name: 'Instagram', href: site.socials.instagram, Icon: InstagramIcon },
@@ -30,7 +31,7 @@ function StackedCircularFooter() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center">
           <div className="mb-8 rounded-full border border-bone/25 p-2.5">
-            <img src="/img/logo.webp" alt="Signature Suits" width={96} height={92} className="h-24 w-auto md:h-28" loading="lazy" />
+            <img src={asset('img/logo.webp')} alt="Signature Suits" width={96} height={92} className="h-24 w-auto md:h-28" loading="lazy" />
           </div>
           <p className="mb-8 text-center font-display text-3xl font-medium italic md:text-4xl">Your style, perfected.</p>
           <nav aria-label="Footer" className="mb-8 flex flex-wrap justify-center gap-x-7 gap-y-3">
@@ -57,7 +58,7 @@ function StackedCircularFooter() {
           </div>
           <div className="flex flex-col items-center gap-3 text-center">
             <p className="text-sm text-muted-foreground">© 2026 Signature Suits. All rights reserved.</p>
-            <img src="/img/built-by.webp" alt="Built by Zela" width={150} height={50} loading="lazy" className="h-9 w-auto opacity-80" />
+            <img src={asset('img/built-by.webp')} alt="Built by Zela" width={150} height={50} loading="lazy" className="h-9 w-auto opacity-80" />
           </div>
         </div>
       </div>

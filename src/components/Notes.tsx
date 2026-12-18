@@ -62,7 +62,7 @@ function Letter({ r, i, featured }: { r: (typeof reviews)[number]; i: number; fe
           <p className="font-display text-2xl font-semibold italic leading-tight">{r.name}</p>
           <p className="label mt-1 text-sepia">{r.stars} of 5 stars</p>
         </div>
-        <span data-seal aria-hidden className="seal">{r.name[0]}</span>
+        <span data-seal aria-hidden className="seal" />
       </footer>
     </article>
   )

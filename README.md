@@ -1,32 +1,36 @@
-# React + TypeScript + Vite
+# Signature Suits
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React site for Signature Suits, a suit and tailoring shop in Bulawayo. It opens with a cloth curtain that parts on the logo, stitches the name beside it, then settles both into the hero.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Vite, React 19 and TypeScript. Tailwind v4 with shadcn/ui components. GSAP and ScrollTrigger for motion, Lenis for smooth scroll. Three self-hosted fonts: Bodoni Moda, Hanken Grotesk and JetBrains Mono.
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # type-check and build to dist/
+npm run lint
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Node 22 or newer.
+
+## Deploying
+
+The site works at a domain root or under a sub-path. Two environment variables set the target at build time:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `VITE_BASE` | `/` | URL prefix for assets. GitHub Pages uses `/<repo>/`. |
+| `VITE_SITE_URL` | the surge.sh URL | Canonical, share-card and sitemap address. |
+
+Pushing to `main` builds and publishes to GitHub Pages through `.github/workflows/pages.yml`. For surge.sh, run `npm run build` and `npx surge dist signaturesuits.surge.sh`.
+
+## Where things live
+
+- `src/components/` has one file per section: Intro, Hero, Rack, Ambassador, Lookbook, Shop, Notes, Visit.
+- `src/data/content.ts` holds the copy, the looks and the reviews.
+- `src/lib/motion.ts` sets up GSAP, ScrollTrigger and Lenis. `src/lib/curtain.ts` draws the curtain.
+- `public/img/` has the photographs. Use `asset('img/...')` from `src/lib/asset.ts` when referencing them in code.

@@ -1,4 +1,5 @@
 import { waLink } from '@/lib/whatsapp'
+import { asset } from '@/lib/asset'
 
 export const site = {
   name: 'Signature Suits',
@@ -48,8 +49,8 @@ export const rack = [
 
 /** Lookbook: people and pieces, no prices. Pieces describe what is visible in each frame. */
 const img = (name: string, small: number, large: number) => ({
-  src: `/img/${name}-${large}.webp`,
-  srcSet: `/img/${name}-${small}.webp ${small}w, /img/${name}-${large}.webp ${large}w`,
+  src: asset(`img/${name}-${large}.webp`),
+  srcSet: `${asset(`img/${name}-${small}.webp`)} ${small}w, ${asset(`img/${name}-${large}.webp`)} ${large}w`,
 })
 
 export const looks = [
@@ -63,8 +64,8 @@ export const looks = [
 
 /** The ambassador portrait: Sipho in a brown plaid jacket, seated beside a gold watch stand. */
 export const ambassador = {
-  src: '/img/ambassador-888.webp',
-  srcSet: '/img/ambassador-560.webp 560w, /img/ambassador-888.webp 888w',
+  src: asset('img/ambassador-888.webp'),
+  srcSet: `${asset('img/ambassador-560.webp')} 560w, ${asset('img/ambassador-888.webp')} 888w`,
   alt: 'Sipho Snowy Ncube seated on a polished floor in a brown plaid jacket, tan trousers and brown leather lace-ups, holding a gold watch stand',
   pieces: ['Plaid jacket', 'Tan trousers', 'Leather lace-ups', 'Shirt and tie'],
 }

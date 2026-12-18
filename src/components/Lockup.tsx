@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { reducedMotion } from '@/lib/motion'
+import { asset } from '@/lib/asset'
 
 const NAME = 'Signature Suits'
 const FS = 64
@@ -34,7 +35,7 @@ export function Lockup({ className = '' }: { className?: string }) {
   const [still] = useState(() => reducedMotion())
   return (
     <div data-lockup className={`flex items-center gap-4 md:gap-5 ${className}`} style={{ willChange: 'transform' }}>
-      <img data-logo src="/img/logo.webp" width={640} height={611} alt="" className="h-16 w-auto md:h-[84px]" decoding="async" />
+      <img data-logo src={asset('img/logo.webp')} width={640} height={611} alt="" className="h-16 w-auto md:h-[84px]" decoding="async" />
       <svg
         data-name
         role="img"

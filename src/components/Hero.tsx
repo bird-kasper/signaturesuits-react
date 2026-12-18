@@ -3,6 +3,7 @@ import { Lockup } from './Lockup'
 import { scrollToId } from '@/lib/motion'
 import { waLink } from '@/lib/whatsapp'
 import { WhatsappIcon } from './icons'
+import { asset } from '@/lib/asset'
 
 const facts: [string, string][] = [['Rating', '4.9 / 5'], ['Reviews', '27'], ['Made in', 'Turkey'], ['Find us', 'George Square Mall']]
 
@@ -43,8 +44,8 @@ export function Hero() {
           <figure className="relative mx-auto w-full max-w-[380px] lg:ml-auto lg:mr-0 xl:max-w-[420px]">
             <div className="bg-bone p-2.5 shadow-[0_40px_70px_-28px_rgba(0,0,0,.65)]">
               <img
-                src="/img/snowy-960.webp"
-                srcSet="/img/snowy-560.webp 560w, /img/snowy-960.webp 960w"
+                src={asset('img/snowy-960.webp')}
+                srcSet={`${asset('img/snowy-560.webp')} 560w, ${asset('img/snowy-960.webp')} 960w`}
                 sizes="(min-width:1024px) 420px, 80vw"
                 width={960} height={1200}
                 alt="Sipho Snowy Ncube, Signature Suits brand ambassador, in a navy three-piece suit with a red tie and silver lapel chain"
